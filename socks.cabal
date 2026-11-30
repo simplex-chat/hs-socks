@@ -19,7 +19,7 @@ Library
                    , bytestring
                    , cereal >= 0.3.1
                    , network >= 2.6
-                   , basement
+                   , text >= 2.0
   Exposed-modules:   Network.Socks5
                      Network.Socks5.Lowlevel
                      Network.Socks5.Types

@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 -- |
 -- Module      : Network.Socks5.Wire
 -- License     : BSD-style
@@ -16,11 +15,10 @@ module Network.Socks5.Wire
     , SocksAuthStatus(..)
     ) where
 
-import Basement.Compat.Base
 import Control.Monad
 import qualified Data.ByteString as B
 import Data.Serialize
-import qualified Prelude
+import Data.Word (Word8)
 
 import Network.Socket (PortNumber)
 
