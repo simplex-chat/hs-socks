@@ -23,4 +23,4 @@ jobs:
 
       - run: cabal build --enable-tests
 
-      - run: cabal test --test-show-details=streaming
+      - run: cabal test
