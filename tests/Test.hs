@@ -24,6 +24,8 @@ main = hspec $ do
     describe "show domain name" $ do
         it "ASCII" $ show (SocksAddrDomainName "example.com") `shouldBe` "SocksAddrDomainName(example.com)"
         it "valid UTF-8" $ show (SocksAddrDomainName $ utf8 "пример.рф") `shouldBe` "SocksAddrDomainName(пример.рф)"
+        it "incomplete UTF-8 sequence at the end" $
+            show (SocksAddrDomainName $ B.init $ utf8 "пример.рф") `shouldBe` "SocksAddrDomainName(пример.р\xFFFD)"
 
 roundTrip :: (Serialize a, Eq a, Show a) => a -> Expectation
 roundTrip msg = decode (encode msg) `shouldBe` Right msg
