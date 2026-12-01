@@ -17,14 +17,13 @@ module Network.Socks5.Types
     , SocksCredentials(..)
     ) where
 
-import qualified Basement.String as UTF8
-import           Basement.Compat.IsList
 import Data.ByteString (ByteString)
 import Data.Word
 import Data.Data
 import Network.Socket (HostAddress, HostAddress6, PortNumber)
 import Control.Exception
-import qualified Data.ByteString as B
+import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
 import Numeric (showHex)
 import Data.List (intersperse)
 
@@ -68,7 +67,7 @@ instance Show SocksHostAddress where
 
 -- | Converts a FQDN to a String
 showFQDN :: FQDN -> String
-showFQDN bs = toList $ fst $ UTF8.fromBytesLenient $ fromList $ B.unpack bs
+showFQDN bs = T.unpack $ TE.decodeUtf8Lenient bs
 
 -- | Converts a HostAddress to a String in dot-decimal notation
 showHostAddress :: HostAddress -> String

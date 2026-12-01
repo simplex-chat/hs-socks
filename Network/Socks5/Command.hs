@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE CPP #-}
 -- |
 -- Module      : Network.Socks5.Command
@@ -24,11 +23,10 @@ module Network.Socks5.Command
     , waitSerialized
     ) where
 
-import Basement.Compat.Base
+import Control.Exception (throwIO)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC
-import qualified Prelude
 import Data.Serialize
 
 import Network.Socket (Socket, PortNumber, HostAddress, HostAddress6)
