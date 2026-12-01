@@ -1,0 +1,24 @@
+name: build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: "GHC ${{ matrix.ghc }}"
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc: ["9.6.3", "9.14.1"]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: simplex-chat/setup-haskell-action@v2
+        with:
+          ghc-version: ${{ matrix.ghc }}
+          cabal-version: "3.18.2.0"
+
+      - run: cabal test
